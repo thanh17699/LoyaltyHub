@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LoyaltyHub.API/LoyaltyHub.API.csproj" />
+    <Project Path="src/LoyaltyHub.Application/LoyaltyHub.Application.csproj" />
+    <Project Path="src/LoyaltyHub.Contracts/LoyaltyHub.Contracts.csproj" />
+    <Project Path="src/LoyaltyHub.Domain/LoyaltyHub.Domain.csproj" />
+    <Project Path="src/LoyaltyHub.Infrastructure/LoyaltyHub.Infrastructure.csproj" />
+    <Project Path="src/LoyaltyHub.Notification/LoyaltyHub.Notification.csproj" />
+    <Project Path="src/LoyaltyHub.Worker/LoyaltyHub.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LoyaltyHub.IntegrationTests/LoyaltyHub.IntegrationTests.csproj" />
+    <Project Path="tests/LoyaltyHub.UnitTests/LoyaltyHub.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-LoyaltyHub.Worker-edde4135-7f70-4440-a16c-5c0469f49725</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LoyaltyHub.Application\LoyaltyHub.Application.csproj" />
+    <ProjectReference Include="..\LoyaltyHub.Infrastructure\LoyaltyHub.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

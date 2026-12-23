@@ -1,0 +1,6 @@
+@LoyaltyHub.API_HostAddress = http://localhost:5023
+
+GET {{LoyaltyHub.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
