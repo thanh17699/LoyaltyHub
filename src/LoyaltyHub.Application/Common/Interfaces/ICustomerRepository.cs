@@ -39,7 +39,6 @@ public interface ICustomerRepository
     Task AddAsync(
         Customer customer,
         CancellationToken cancellationToken = default);
-
     Task DeleteAsync(
         Customer customer,
         CancellationToken cancellationToken = default);
