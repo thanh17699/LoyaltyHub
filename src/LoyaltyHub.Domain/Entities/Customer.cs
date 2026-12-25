@@ -76,19 +76,33 @@ public class Customer : BaseEntity
         DateOnly? dateOfBirth,
         Gender? gender)
     {
-        FirstName = NormalizeRequired(firstName, nameof(firstName), 100);
-        LastName = NormalizeRequired(lastName, nameof(lastName), 100);
-        Email = NormalizeEmail(email);
-        PhoneNumber = NormalizeRequired(phoneNumber, nameof(phoneNumber), 30);
+        // Step 1: Normalize input values
+        var normalizedFirstName =
+            NormalizeRequired(firstName, nameof(firstName), 100);
 
+        var normalizedLastName =
+            NormalizeRequired(lastName, nameof(lastName), 100);
+
+        var normalizedEmail = NormalizeEmail(email);
+
+        var normalizedPhoneNumber =
+            NormalizeRequired(phoneNumber, nameof(phoneNumber), 30);
+
+        // Step 2: Validate all business rules
         ValidateDateOfBirth(dateOfBirth);
         ValidateGender(gender);
 
+        // Step 3: Update entity only after all validations pass
+        FirstName = normalizedFirstName;
+        LastName = normalizedLastName;
+        Email = normalizedEmail;
+        PhoneNumber = normalizedPhoneNumber;
         DateOfBirth = dateOfBirth;
         Gender = gender;
 
         MarkAsUpdated();
     }
+
 
     private static void ValidateGender(Gender? gender)
     {

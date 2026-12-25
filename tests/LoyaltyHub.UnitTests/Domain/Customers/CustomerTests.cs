@@ -194,6 +194,71 @@ public class CustomerTests
                 gender: invalidGender));
     }
 
+
+
+    [Fact]
+    public void UpdateProfile_InvalidDateOfBirth_ShouldNotModifyCustomer()
+    {
+        // Arrange
+        var customer = CreateValidCustomer();
+
+        var originalFirstName = customer.FirstName;
+        var originalLastName = customer.LastName;
+        var originalEmail = customer.Email;
+        var originalPhoneNumber = customer.PhoneNumber;
+
+        var futureDate = DateOnly.FromDateTime(
+            DateTime.UtcNow.AddDays(1));
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() =>
+            customer.UpdateProfile(
+                "Tran",
+                "Van B",
+                "new@example.com",
+                "0912345678",
+                futureDate,
+                Gender.Male));
+
+        // Entity must remain unchanged
+        Assert.Equal(originalFirstName, customer.FirstName);
+        Assert.Equal(originalLastName, customer.LastName);
+        Assert.Equal(originalEmail, customer.Email);
+        Assert.Equal(originalPhoneNumber, customer.PhoneNumber);
+
+        Assert.Null(customer.DateOfBirth);
+        Assert.Null(customer.Gender);
+        Assert.Null(customer.UpdatedAtUtc);
+    }
+
+    [Fact]
+    public void UpdateProfile_InvalidGender_ShouldNotModifyCustomer()
+    {
+        // Arrange
+        var customer = CreateValidCustomer();
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            customer.UpdateProfile(
+                "Tran",
+                "Van B",
+                "new@example.com",
+                "0912345678",
+                new DateOnly(1998, 5, 20),
+                (Gender)999));
+
+        // Assert
+        Assert.Equal("Nguyen", customer.FirstName);
+        Assert.Equal("Van A", customer.LastName);
+        Assert.Equal("customer@example.com", customer.Email);
+        Assert.Equal("0987654321", customer.PhoneNumber);
+
+        Assert.Null(customer.DateOfBirth);
+        Assert.Null(customer.Gender);
+        Assert.Null(customer.UpdatedAtUtc);
+    }
+
+
     [Fact]
     public void UpdateProfile_ValidData_ShouldUpdateCustomer()
     {
