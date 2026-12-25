@@ -1,4 +1,6 @@
+using LoyaltyHub.Application.Common.Interfaces;
 using LoyaltyHub.Infrastructure.Persistence;
+using LoyaltyHub.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,6 +23,8 @@ public static class DependencyInjection
 
         services.AddDbContext<LoyaltyDbContext>(options =>
             options.UseMySQL(connectionString));
+
+        services.AddScoped<ICustomerRepository, CustomerRepository>();
 
         return services;
     }
